@@ -18,12 +18,13 @@ doc/adr/                   why: signing keys (2), versionCode (3), hub layout (4
 - Release title = `<apps.json name> <version>`, and an app's `name` never changes: users' Obtainium/ObtainX entries filter on it (ADR 9).
 - Every app publishes a release build as `<Name>.apk` and a debug build as `<Name>-debug.apk` on the same tag (ADR 7). Debug builds use `applicationIdSuffix ".debug"` and the app's release key, so they install next to the release copy. Anything declared globally (provider authorities) must use `${applicationId}`.
 - AccountabiliBuddy is not built or copied here; its card reads `AccountabiliBuddy-releases`.
+- Better Night Light+ (clone `BetterNightLight-FabFork`, branch `main`) is a fork of paulsnuff/BetterNightLight with upstream's app ID and versionCode, published from the PC only (no CI workflow, no `APP_HUB_TOKEN`). Its Gradle build calls `sh`, so run `publish-local.ps1` from Git Bash (`pwsh -File ...`) or with Git's `usr/bin` on PATH.
 - Patched builds of other people's apps (Curbox, inkOS) follow ADR 8: release APK only (no debug build unless the owner asks; inkOS has one, `inkOS-debug.apk`, re-signed with PERSONAL by its CI), upstream's versionCode, built by their own patcher repo's CI (`local: null`).
 
 ## Signing per app
 | App | Key | Gradle properties / CI secrets |
 | --- | --- | --- |
-| SleepyGuy, Shortcut Hub, GrayScaler+ | `fabiantorrestech-release.jks` | `PERSONAL_KEYSTORE_FILE/_PASSWORD/_ALIAS`; secrets `PERSONAL_KEYSTORE_B64/_PASSWORD/_ALIAS` |
+| SleepyGuy, Shortcut Hub, GrayScaler+, Better Night Light+ | `fabiantorrestech-release.jks` | `PERSONAL_KEYSTORE_FILE/_PASSWORD/_ALIAS`; secrets `PERSONAL_KEYSTORE_B64/_PASSWORD/_ALIAS` |
 | Curbox (grayscale patch; built by `fabiantorrestech/curbox-patcher`) | `fabiantorrestech-release.jks` | secrets `SIGNING_KEY` (base64), `ALIAS`, `KEY_STORE_PASSWORD`, `KEY_PASSWORD`, `APP_HUB_TOKEN`; CI checks the signer against `keys.PERSONAL` |
 | inkOS (patched; built by `fabiantorrestech/inkOS-Patcher`) | `fabiantorrestech-release.jks` | same secrets as Curbox; CI checks the signer against `keys.PERSONAL` |
 | MyCalendarWidget | `mycalendarwidget_ks` | `MYCALENDARWIDGET_KEYSTORE_*`; secrets `MYCALENDARWIDGET_KEYSTORE_B64/_PASSWORD/_ALIAS` |

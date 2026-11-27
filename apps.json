@@ -150,6 +150,28 @@
       }
     },
     {
+      "id": "betternightlightplus",
+      "packageId": "io.github.paulsnuff.betternightlight",
+      "name": "Better Night Light+",
+      "description": "Schedules the phone's own Night Light, and can go below the system's warmest limit (2500 K on the Nothing Phone 3) down to 700 K through Shizuku. Adds settings export and import (Better Night Light fork).",
+      "category": "tools",
+      "sourceRepo": "fabiantorrestech/BetterNightLight-fab",
+      "releasesRepo": "fabiantorrestech/android-apps",
+      "tag": "betternightlightplus",
+      "assetPattern": "^BetterNightLightPlus\\.apk$",
+      "debugAssetPattern": "^BetterNightLightPlus-debug\\.apk$",
+      "official": { "name": "Better Night Light", "repo": "paulsnuff/BetterNightLight" },
+      "key": "PERSONAL",
+      "local": {
+        "dir": "BetterNightLight-FabFork",
+        "branch": "main",
+        "apks": [
+          { "task": ":app:assembleRelease", "output": "app/build/outputs/apk/release", "apk": "BetterNightLightPlus.apk" },
+          { "task": ":app:assembleDebug", "output": "app/build/outputs/apk/debug", "apk": "BetterNightLightPlus-debug.apk" }
+        ]
+      }
+    },
+    {
       "id": "pixelwatchnotificationguru",
       "packageId": "com.fabiantorrestech.pxwatchnotificationguru",
       "name": "PixelWatchNotificationGuru",

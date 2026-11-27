@@ -23,6 +23,7 @@ Update notifications: open the page's **Get updates** tab, or tap **Add to Obtai
 | Shortcut Hub | [ShortcutHub.apk](https://github.com/fabiantorrestech/android-apps/releases/download/shortcuthub/ShortcutHub.apk) |
 | MyCalendarWidget | [MyCalendarWidget.apk](https://github.com/fabiantorrestech/android-apps/releases/download/mycalendarwidget/MyCalendarWidget.apk) |
 | GrayScaler+ | [GrayScalerPlus.apk](https://github.com/fabiantorrestech/android-apps/releases/download/grayscalerplus/GrayScalerPlus.apk) |
+| Better Night Light+ (Night Light below 2500 K, unofficial) | [BetterNightLightPlus.apk](https://github.com/fabiantorrestech/android-apps/releases/download/betternightlightplus/BetterNightLightPlus.apk) |
 | PixelWatchNotificationGuru (phone + watch) | [phone](https://github.com/fabiantorrestech/android-apps/releases/download/pixelwatchnotificationguru/PixelWatchNotificationGuru-phone.apk) · [watch](https://github.com/fabiantorrestech/android-apps/releases/download/pixelwatchnotificationguru/PixelWatchNotificationGuru-watch.apk) (install with `adb -s <watch> install -r`) |
 
 ### E-ink Device Apps
