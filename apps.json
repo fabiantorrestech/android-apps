@@ -242,7 +242,7 @@
       "id": "inkos",
       "packageId": "app.inkos",
       "name": "inkOS (patched)",
-      "description": "Unofficial build of the inkOS e-ink launcher with two extras: the app drawer stays empty until you type and press Search (Settings > App Drawer > Show Apps), and the home page dots can sit on either side, auto-hide with a fade, change opacity and use a pill style (Settings > Home). Built by CI from each inkOS release. Replaces stock inkOS: back up its data first.",
+      "description": "Unofficial build of the inkOS e-ink launcher with extras: turn the app drawer off and lock turning it back on (password, timed wait, typing, math or QR code), Launcher Profiles that switch your look, Home apps and lockdown by day and time (Settings > Advanced), an app drawer that stays empty until you search, custom Home page sizes, page dot options, and backups that still restore in stock inkOS. Built by CI from each inkOS release. Replaces stock inkOS: back up its data first.",
       "category": "eink",
       "sourceRepo": "fabiantorrestech/inkOS-Patcher",
       "releasesRepo": "fabiantorrestech/android-apps",
