@@ -8,11 +8,11 @@ Accepted
 
 ## Context
 
-AccountabiliBuddy, PixelWatchNotificationGuru and LockMyPhone Extended are signed with debug keys rather than release keys. By November 2026 three different debug keys were in use: AccountabiliBuddy with DESKTOP-0GUCMA2's key (`8b18…`), PixelWatchNotificationGuru and the hub's LockMyPhone APK with `PC_DEBUG` (`72fe…`), whose keystore only survives in a CI secret, and one LockMyPhone install with `b43da7…`, whose keystore can't be found. LockMyPhone's profile sync (LockMyPhone ADR 8) only accepts AccountabiliBuddy when both share a key (`protectionLevel="signature"`), so with mismatched keys the sync silently stops.
+AccountabiliBuddy, PixelWatchNotificationGuru and LockMyPhone Extended are signed with debug keys rather than release keys. By November 2026 three different debug keys were in use: AccountabiliBuddy with an existing build machine's key (`8b18…`), PixelWatchNotificationGuru and the hub's LockMyPhone APK with `PC_DEBUG` (`72fe…`), whose keystore only survives in a CI secret, and one LockMyPhone install with `b43da7…`, whose keystore can't be found. LockMyPhone's profile sync (LockMyPhone ADR 8) only accepts AccountabiliBuddy when both share a key (`protectionLevel="signature"`), so with mismatched keys the sync silently stops.
 
 ## Decision
 
-We will sign AccountabiliBuddy, PixelWatchNotificationGuru and LockMyPhone Extended with one shared debug key, `DEBUG_SHARED` (SHA-256 `8b189caefe2007b3efc0fd1a4b1959fa1b0a438689997aeca62e2ed75ffdc852`, the debug keystore of DESKTOP-0GUCMA2), kept in 1Password per ADR 5 and installed as `~/.android/debug.keystore` on every build PC. We chose it over `72fe…` because it is held now and AccountabiliBuddy already uses it, and over `b43da7…` (the newest install, on the Nothing Phone 3) because that key's keystore isn't available.
+We will sign AccountabiliBuddy, PixelWatchNotificationGuru and LockMyPhone Extended with one shared debug key, `DEBUG_SHARED` (SHA-256 `8b189caefe2007b3efc0fd1a4b1959fa1b0a438689997aeca62e2ed75ffdc852`, the existing AccountabiliBuddy signer), kept in 1Password per ADR 5 and installed as `~/.android/debug.keystore` on every build PC. We chose it over `72fe…` because it is held now and AccountabiliBuddy already uses it, and over `b43da7…` because that key's keystore isn't available.
 
 ## Consequences
 

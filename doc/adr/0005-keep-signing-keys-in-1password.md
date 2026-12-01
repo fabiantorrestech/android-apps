@@ -8,7 +8,7 @@ Accepted
 
 ## Context
 
-ADR 2 keeps keystores in a OneDrive folder and their passwords in each PC's `~/.gradle/gradle.properties`. In November 2026 that had drifted: this PC (DESKTOP-0GUCMA2) had no OneDrive sync, no `gradle.properties` and none of the release keystores, so it could correctly build only 2 of the 8 hub apps, and the debug keystore behind `PC_DEBUG` existed only on another PC and inside one CI secret that GitHub won't reveal. A third debug key (`b43da7…`) signs a LockMyPhone install whose keystore nobody can locate. The owner wants every key reachable from any of their PCs by script, without committing keys to any repository, private ones included: git history can't be cleaned after a leak, and debug keystores use the public password `android`.
+ADR 2 keeps keystores in a OneDrive folder and their passwords in each PC's `~/.gradle/gradle.properties`. In November 2026 that had drifted: one build machine had no OneDrive sync, no `gradle.properties` and none of the release keystores, so it could correctly build only 2 of the 8 hub apps, and the debug keystore behind `PC_DEBUG` existed only on another PC and inside one CI secret that GitHub won't reveal. A third debug key (`b43da7…`) signs a LockMyPhone install whose keystore nobody can locate. The owner wants every key reachable from any of their PCs by script, without committing keys to any repository, private ones included: git history can't be cleaned after a leak, and Android debug keystores use a public default password.
 
 ## Decision
 

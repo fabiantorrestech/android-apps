@@ -18,4 +18,4 @@ We chose one shared key over one key per app because these are sideloaded person
 
 ## Consequences
 
-Every future build from either machine installs over the last one. Switching SleepyGuy, Shortcut Hub and GrayScaler+ to the new key forces one uninstall on each phone (settings must be exported first). The keystore in OneDrive is now critical: losing it repeats this whole problem, and a leak of it (or of its password, which is short) lets someone sign updates for three apps at once. Moving an app to a different key later costs another uninstall on every device, unless APK Signature Scheme v3 key rotation is set up.
+Every future build from either machine installs over the last one. Switching SleepyGuy, Shortcut Hub and GrayScaler+ to the new key forces one uninstall on each phone (settings must be exported first). The keystore in OneDrive is now critical: losing it repeats this whole problem, and a leak of it lets someone sign updates for three apps at once. Moving an app to a different key later costs another uninstall on every device, unless APK Signature Scheme v3 key rotation is set up.
