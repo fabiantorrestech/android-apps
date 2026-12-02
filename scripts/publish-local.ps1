@@ -115,12 +115,14 @@ foreach ($entry in $selected) {
 
     $specs = Get-ApkSpecs $entry
     $tasks = @($specs | ForEach-Object { $_.task } | Select-Object -Unique)
+    # Optional extra Gradle arguments per app (local.gradleArgs), e.g. Wear Calendar's -PomitGoogleCredentials=true.
+    $gradleArgs = @($entry.local.gradleArgs | Where-Object { $_ })
     Push-Location $dir
     try {
         if ($useOp) {
-            op run --env-file $signingEnv -- .\gradlew.bat @tasks --console=plain --quiet
+            op run --env-file $signingEnv -- .\gradlew.bat @tasks @gradleArgs --console=plain --quiet
         } else {
-            & .\gradlew.bat @tasks --console=plain --quiet
+            & .\gradlew.bat @tasks @gradleArgs --console=plain --quiet
         }
         if ($LASTEXITCODE -ne 0) { throw "Gradle build failed for $($entry.name)." }
     } finally { Pop-Location }

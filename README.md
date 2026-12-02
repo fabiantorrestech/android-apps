@@ -14,6 +14,7 @@ Update notifications: open the page's **Get updates** tab, or tap **Add to Obtai
 | AccountabiliBuddy (phone + watch) | [AccountabiliBuddy-releases, latest](https://github.com/fabiantorrestech/AccountabiliBuddy-releases/releases/latest) |
 | Curbox (grayscale patch, unofficial) | [Curbox.apk](https://github.com/fabiantorrestech/android-apps/releases/download/curbox/Curbox.apk) (no debug build, [ADR 8](doc/adr/0008-publish-patched-builds-of-other-peoples-apps.md)) |
 | LockMyPhone Extended | [LockMyPhoneExtended.apk](https://github.com/fabiantorrestech/android-apps/releases/download/lockmyphoneextended/LockMyPhoneExtended.apk) |
+| Wear Calendar (watch only) | [WearCalendar.apk](https://github.com/fabiantorrestech/android-apps/releases/download/wearcalendar/WearCalendar.apk) (install with `adb -s <watch> install -r`; no Google/Outlook sign-in key, see its repo) |
 
 ### Tools
 

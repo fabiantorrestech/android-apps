@@ -19,6 +19,7 @@ doc/adr/                   why: signing keys (2), versionCode (3), hub layout (4
 - Every app publishes a release build as `<Name>.apk` and a debug build as `<Name>-debug.apk` on the same tag (ADR 7). Debug builds use `applicationIdSuffix ".debug"` and the app's release key, so they install next to the release copy. Anything declared globally (provider authorities) must use `${applicationId}`.
 - AccountabiliBuddy is not built or copied here; its card reads `AccountabiliBuddy-releases`.
 - Better Night Light+ (clone `BetterNightLight-FabFork`, branch `main`) is a fork of paulsnuff/BetterNightLight with upstream's app ID and versionCode, published from the PC only (no CI workflow, no `APP_HUB_TOKEN`). Its Gradle build calls `sh`, so run `publish-local.ps1` from Git Bash (`pwsh -File ...`) or with Git's `usr/bin` on PATH.
+- Wear Calendar (clone `wearOSCalendar`, branch `main`) is watch-only: no `packageId`, so its card has no Obtainium block (Obtainium on a phone can't install a watch APK). Its `local.gradleArgs` (`-PomitGoogleCredentials=true`, passed by `publish-local.ps1`) keeps the owner's Google client secret out of the public APKs (its ADR 10): never drop it. Published from the PC only, with `-JavaHome "C:/Program Files/Android/Android Studio/jbr"` (AGP 9 / Gradle 9).
 - Patched builds of other people's apps (Curbox, inkOS) follow ADR 8: release APK only (no debug build unless the owner asks; inkOS has one, `inkOS-debug.apk`, re-signed with PERSONAL by its CI), upstream's versionCode, built by their own patcher repo's CI (`local: null`).
 
 ## Signing per app
@@ -33,6 +34,7 @@ doc/adr/                   why: signing keys (2), versionCode (3), hub layout (4
 | AccountabiliBuddy | `DEBUG_SHARED`, installed as `~/.android/debug.keystore` (ADR 6) | none |
 | PixelWatchNotificationGuru (phone + watch; release builds signed with the debug key) | `DEBUG_SHARED` (both apps must share it for the Data Layer) | secret `DEBUG_KEYSTORE_B64` (CI puts it at `~/.android/debug.keystore`) |
 | LockMyPhone Extended (release build signed with the debug key; must match AccountabiliBuddy for its signature-guarded sync) | `DEBUG_SHARED` | none yet (no CI workflow) |
+| Wear Calendar (watch only; both builds signed with the debug key, its ADR 9) | `DEBUG_SHARED` | none (no CI workflow) |
 
 Every app repo except AccountabiliBuddy also has secret `APP_HUB_TOKEN` (fine-grained PAT, contents read/write on this repo only).
 

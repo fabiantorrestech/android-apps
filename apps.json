@@ -252,6 +252,27 @@
       "official": { "name": "inkOS", "repo": "gezimos/inkOS", "rebuiltFromReleases": true },
       "key": "PERSONAL",
       "local": null
+    },
+    {
+      "id": "wearcalendar",
+      "name": "Wear Calendar",
+      "description": "Standalone calendar for Wear OS watches: month view with colored event bars, agenda, live tiles and complications. Syncs iCloud, CalDAV and calendar links on the watch, adds and deletes events, and queues changes made offline. These builds carry no Google or Outlook sign-in key: for those, build it yourself with your own (see the source repo). Install on the watch with adb.",
+      "category": "productivity",
+      "sourceRepo": "fabiantorrestech/wearOSCalendar",
+      "releasesRepo": "fabiantorrestech/android-apps",
+      "tag": "wearcalendar",
+      "assetPattern": "^WearCalendar\\.apk$",
+      "debugAssetPattern": "^WearCalendar-debug\\.apk$",
+      "key": "DEBUG_SHARED",
+      "local": {
+        "dir": "wearOSCalendar",
+        "branch": "main",
+        "gradleArgs": ["-PomitGoogleCredentials=true"],
+        "apks": [
+          { "task": ":wear:assembleRelease", "output": "wear/build/outputs/apk/release", "apk": "WearCalendar.apk" },
+          { "task": ":wear:assembleDebug", "output": "wear/build/outputs/apk/debug", "apk": "WearCalendar-debug.apk" }
+        ]
+      }
     }
   ]
 }
